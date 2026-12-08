@@ -1,15 +1,16 @@
 /* ==========================================================
    PANTALLAS + INTERACTIVIDAD  ·  Archivo adicional
-   Convierte el recorrido en 7 pantallas (inicio, recorrido,
-   4 nodos y créditos) que se navegan SOLO con los enlaces del
-   encabezado (y los enlaces internos), sin scroll entre pantallas. No modifica script.js.
-   Si algo falla, la página sigue funcionando como scroll normal.
+   MODO_SCROLL = true  → la página es UN SOLO SCROLL continuo: se baja
+   con la rueda/dedo y el menú lleva a cada sección. Se conservan la barra
+   de progreso, el contador de nodos recorridos y los efectos.
+   MODO_SCROLL = false → versión por pantallas con cortina de transición.
    ========================================================== */
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  const MODO_SCROLL = true;
   const main = $("#contenido");
   if (!main || !document.documentElement.animate) return;
 
@@ -37,7 +38,7 @@
 
   /* ---------- Preparación de pantallas ---------- */
   els.forEach(el => {
-    el.classList.add("screen");
+    if (!MODO_SCROLL) el.classList.add("screen");
     el.tabIndex = -1;
     [...el.children].forEach((child, i) => child.style.setProperty("--i", i));
   });
@@ -72,6 +73,49 @@
   visitedText.className = "dk-visited";
   visitedText.setAttribute("aria-live", "polite");
   $("#recorrido").appendChild(visitedText);
+
+  /* ---------- Modo scroll continuo ---------- */
+  function initScroll() {
+    document.documentElement.classList.add("scroll-mode");
+    // Barra de progreso según lo que se ha recorrido de la página.
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progress.firstElementChild.style.setProperty("--p", p.toFixed(3));
+    };
+    window.addEventListener("scroll", updateProgress, {passive: true});
+    window.addEventListener("resize", updateProgress);
+    updateProgress();
+
+    if (!("IntersectionObserver" in window)) { updateVisited(); return; }
+
+    // Un nodo cuenta como recorrido cuando cruza la zona central de la pantalla.
+    const nodeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const meta = SCREENS.find(s => s.id === entry.target.id);
+        if (meta && meta.node && !visited.has(meta.id)) {
+          visited.add(meta.id);
+          updateVisited();
+          live.textContent = `Nodo ${meta.title} recorrido. ${visited.size} de ${NODE_TOTAL}.`;
+        }
+      });
+    }, {rootMargin: "-35% 0px -35% 0px", threshold: 0});
+    els.forEach(el => nodeObserver.observe(el));
+
+    // Al salir de una sección se pausa el audio o video que esté sonando en ella.
+    const mediaObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) $$("audio, video", entry.target).forEach(media => media.pause());
+      });
+    }, {threshold: 0});
+    els.forEach(el => mediaObserver.observe(el));
+
+    // La portada solo reacciona al puntero mientras se ve.
+    new IntersectionObserver(entries => { heroVisible = entries[0].isIntersecting; }).observe(els[0]);
+
+    updateVisited();
+  }
 
   /* ---------- Mostrar una pantalla ---------- */
   function updateVisited() {
@@ -156,6 +200,7 @@
 
   /* ---------- Enlaces internos, historial y teclado ---------- */
   document.addEventListener("click", event => {
+    if (MODO_SCROLL) return;
     const link = event.target.closest('a[href^="#"]');
     if (!link) return;
     const index = SCREENS.findIndex(s => "#" + s.id === link.getAttribute("href"));
@@ -164,17 +209,22 @@
     if (index === current) { els[current].scrollTo({top: 0, behavior: "smooth"}); return; }
     goTo(index);
   });
-  $("#enterStories").addEventListener("click", () => goTo(1));
+  $("#enterStories").addEventListener("click", () => {
+    if (MODO_SCROLL) $("#recorrido").scrollIntoView({behavior: reduceMotion.matches ? "auto" : "smooth"});
+    else goTo(1);
+  });
 
   window.addEventListener("popstate", () => {
+    if (MODO_SCROLL) return;
     const index = SCREENS.findIndex(s => "#" + s.id === location.hash);
     goTo(index === -1 ? 0 : index, {push: false});
   });
 
   /* ---------- Efectos con el puntero ---------- */
   let ticking = false;
+  let heroVisible = true;
   document.addEventListener("pointermove", event => {
-    if (ticking || current !== 0) return;
+    if (ticking || (MODO_SCROLL ? !heroVisible : current !== 0)) return;
     ticking = true;
     requestAnimationFrame(() => {
       ticking = false;
@@ -265,7 +315,11 @@
   });
 
   /* ---------- Arranque ---------- */
-  const startIndex = Math.max(0, SCREENS.findIndex(s => "#" + s.id === location.hash));
-  show(startIndex, true);
-  document.documentElement.classList.add("deck-mode");
+  if (MODO_SCROLL) {
+    initScroll();
+  } else {
+    const startIndex = Math.max(0, SCREENS.findIndex(s => "#" + s.id === location.hash));
+    show(startIndex, true);
+    document.documentElement.classList.add("deck-mode");
+  }
 })();
