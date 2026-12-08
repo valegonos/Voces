@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142e62">
+  <meta name="description" content="Voces. Detrás del cuidado, una historia: una experiencia narrativa sobre las madres cuidadoras del grupo SINDIS.">
+  <title>Voces · Detrás del cuidado, una historia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pantallas.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="topbar">
+    <a class="wordmark" href="#inicio" aria-label="Voces, ir al inicio">
+      <span class="mark" aria-hidden="true"><img src="assets/logos/voces-proyecto.png" alt=""></span>
+      <span>Voces<small>Detrás del cuidado, una historia.</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">Menú <span aria-hidden="true">☰</span></button>
+    <nav id="siteNav" class="site-nav" aria-label="Navegación principal">
+      <a href="#recorrido" data-node="recorrido">Ruta</a>
+      <a href="#maternidad" data-node="maternidad">Maternidad</a>
+      <a href="#cuidado" data-node="cuidado">Cuidado</a>
+      <a href="#identidad" data-node="identidad">Identidad</a>
+      <a href="#transformacion" data-node="transformacion">Transformación</a>
+      <a href="#creditos" data-node="creditos">Créditos</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero section-screen" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-art" role="img" aria-label="Mosaico decorativo de fotografías documentales autorizadas de Maternidad e Identidad">
+        <div class="hero-photo-mosaic" aria-hidden="true">
+          <img src="assets/fotos/testimonio-01.jpg" alt="">
+          <img src="assets/fotos/testimonio-02.jpg" alt="">
+          <img src="assets/fotos/erika-01.jpg" alt="">
+          <img src="assets/fotos/maria-elena-02.jpg" alt="">
+          <img src="assets/fotos/erika-02.jpg" alt="">
+          <img src="assets/fotos/maria-elena-01.jpg" alt="">
+          <img src="assets/fotos/erika-04.jpg" alt="">
+          <img src="assets/fotos/maria-elena-03.jpg" alt="">
+          <img src="assets/fotos/erika-03.jpg" alt="">
+          <img src="assets/fotos/maria-elena-04.jpg" alt="">
+        </div>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Historias de madres cuidadoras</p>
+        <h1 id="hero-title">Voces<span class="period">.</span><em class="hero-tagline">Detrás del cuidado, una historia.</em></h1>
+        <p class="hero-intro">Hay historias que se construyen en lo cotidiano: en una mirada, una decisión, una pausa y todo aquello que casi nunca se ve.</p>
+        <p class="hero-sub">Este proyecto es una invitación a escuchar a las madres cuidadoras, conocer sus experiencias y descubrir a las mujeres que existen detrás de cada historia.</p>
+        <button class="button button-yellow" id="enterStories">Entrar a las historias <svg class="click-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M5 3l13 7.2-5.6 1.5 3.4 6.1-2.6 1.4-3.4-6.1-4.1 4.1z"/></svg></button>
+      </div>
+      <div class="hero-bottom"><span>Elige una sección en el menú para comenzar ↑</span></div>
+    </section>
+
+    <section class="route section-pad" id="recorrido" aria-labelledby="route-title">
+      <div class="section-kicker">LA RUTA</div>
+      <div class="route-heading">
+        <h2 id="route-title">Cuatro formas de<br><em>acercarnos a una historia.</em></h2>
+        <p>No hay una única manera de recorrerla. Elige un nodo, vuelve atrás o sigue el hilo que conecta cada experiencia.</p>
+      </div>
+      <div class="node-map">
+        <a href="#maternidad" class="node-card node-blue" data-node="maternidad"><span class="node-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg></span><strong>Maternidad</strong><small>Escuchar sus voces</small></a>
+        <a href="#cuidado" class="node-card node-green" data-node="cuidado"><span class="node-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg></span><strong>Cuidado</strong><small>Mirar lo cotidiano</small></a>
+        <a href="#identidad" class="node-card node-yellow" data-node="identidad"><span class="node-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></span><strong>Identidad</strong><small>Descubrir a la mujer</small></a>
+        <a href="#transformacion" class="node-card node-cream" data-node="transformacion"><span class="node-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15 15 3M3 21 21 3M9 21 21 9"/></svg></span><strong>Transformación</strong><small>Reunir los fragmentos</small></a>
+      </div>
+    </section>
+
+    <section class="story-section section-pad maternity" id="maternidad" aria-labelledby="maternity-title">
+      <div class="section-kicker">NODO 01 / ESCUCHAR</div>
+      <div class="story-heading">
+        <div><h2 id="maternity-title">Maternidad<span class="period">.</span></h2><p class="lead">Una voz puede abrir una puerta que las palabras escritas no siempre alcanzan.</p></div>
+        <p class="side-note">TESTIMONIOS EN AUDIO<br>Voces reales de las dos madres cuidadoras.</p>
+      </div>
+      <div class="bio-grid">
+        <article class="bio-card">
+          <div class="bio-photo photo-placeholder photo-one"><img src="assets/fotos/testimonio-01.jpg" alt="Retrato de María Elena junto a un piano antiguo, sonriendo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%"></div>
+          <div class="bio-content"><span class="tag">CONOCE A MARÍA ELENA</span><h3>María Elena Cortés</h3>
+            <p>Nació en La Ceja, Antioquia, y siendo muy joven llegó a Medellín a estudiar. Hoy vive en San Antonio de Prado. Estudiaba para ser secretaria, pero no pudo terminar sus estudios tras el nacimiento de su hijo Alejandro. Es mamá de tres hijos.</p>
+            <p>En el grupo de madres cuidadoras «Yo cuido con AMOR» de SINDIS descubrió su talento para las manualidades: teje, cose y es feliz haciéndolo. Se describe como una mujer de servicio, a quien le gusta ayudar a las demás.</p>
+          </div>
+        </article>
+        <article class="bio-card">
+          <div class="bio-photo photo-placeholder photo-three"><img src="assets/fotos/testimonio-02.jpg" alt="Retrato de Erika sonriendo, rodeada de plantas" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%"></div>
+          <div class="bio-content"><span class="tag">CONOCE A ERIKA</span><h3>Erika Martínez</h3>
+            <p>Es psicóloga y disfruta mucho su trabajo. Vive con su mamá, su abuela y sus dos hijos, Sara y Emiliano. En su tiempo libre le gusta ir al cine, salir a comer y compartir con su familia.</p>
+            <p>Se reconoce como una mujer respetuosa y responsable, sensible, que vive con intensidad tanto la alegría como los momentos difíciles. Aun cuando a veces se siente frustrada, busca resolver cada cosa con calma y a su debido tiempo.</p>
+          </div>
+        </article>
+      </div>
+      <div class="audio-grid">
+        <article class="audio-card">
+          <div class="audio-content"><span class="tag">TESTIMONIO 01</span><h3>Testimonio de María Elena</h3><audio controls preload="none" aria-label="Audio de testimonio uno"><source src="assets/audio/testimonio-01.mp3" type="audio/mpeg">Tu navegador no admite audio HTML5.</audio>
+            <div class="media-caption">Duración aproximada: 2 min 3 s.</div>
+          </div>
+        </article>
+        <article class="audio-card">
+          <div class="audio-content"><span class="tag">TESTIMONIO 02</span><h3>Testimonio de Erika</h3><audio controls preload="none" aria-label="Audio de testimonio dos"><source src="assets/audio/testimonio-02.mp3" type="audio/mpeg">Tu navegador no admite audio HTML5.</audio>
+            <div class="media-caption">Duración aproximada: 2 min 52 s.</div>
+          </div>
+        </article>
+      </div>
+      <div class="closing-thought"><span class="closing-star" aria-hidden="true"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg></span><div><p>Ser escuchados nos crea, nos hace desplegarnos y expandirnos.</p><cite><strong>Brenda Ueland</strong> · «Tell Me More», 1941</cite></div></div>
+      <div class="transition-line"><span>Después de escuchar, podemos mirar de cerca.</span><a href="#cuidado" class="text-link">¿Cómo se vive el cuidado en el día a día? <b>→</b></a></div>
+    </section>
+
+    <section class="story-section care-section section-pad" id="cuidado" aria-labelledby="care-title">
+      <div class="section-kicker">NODO 02 / OBSERVAR</div>
+      <div class="story-heading">
+        <div><h2 id="care-title">Cuidado<span class="period">.</span></h2><p class="lead">El cuidado también está hecho de rutinas, vínculos, aprendizajes y tiempo compartido.</p></div>
+        <p class="side-note">REGISTRO AUDIOVISUAL<br>Escenas cotidianas de las madres cuidadoras.</p>
+      </div>
+      <div class="video-feature">
+        <div class="video-frame">
+          <video controls playsinline preload="metadata" src="assets/video/cuidado-01.mp4" poster="assets/fotos/poster-video.jpg" aria-label="Video documental sobre la cotidianidad del cuidado">
+            Tu navegador no admite video HTML5.
+          </video>
+          <div class="video-empty"><span class="play-outline" aria-hidden="true">▶</span><strong>Un espacio para mirar lo cotidiano</strong></div>
+        </div>
+        <div class="video-text"><span class="tag tag-light">UNA MIRADA CERCANA</span><h3>Lo que sucede entre un momento y otro</h3><p>El documental reúne las respuestas de las dos madres a preguntas sobre su historia:</p><ul class="doc-checks"><li>Cómo fue su vida antes de ser madres</li><li>Cómo es su vida después de serlo</li><li>Cómo ha sido el proceso y su paso por el grupo SINDIS</li></ul></div>
+      </div>
+      <div class="closing-thought"><span class="closing-star" aria-hidden="true"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg></span><p>Cuidar es una forma de amor que se repite todos los días.<br><em>En lo cotidiano también hay una historia.</em></p></div>
+      <div class="transition-line"><span>Una historia no termina en el rol que desempeñamos.</span><a href="#identidad" class="text-link">Conocer a la mujer detrás del cuidado <b>→</b></a></div>
+    </section>
+
+    <section class="story-section identity-section section-pad" id="identidad" aria-labelledby="identity-title">
+      <div class="section-kicker">NODO 03 / DESCUBRIR</div>
+      <div class="story-heading">
+        <div><h2 id="identity-title">Identidad<span class="period">.</span></h2><p class="lead">Cada madre es también una mujer con intereses, decisiones, recuerdos y propósitos propios.</p></div>
+        <p class="side-note">GALERÍA DOCUMENTAL<br>Selecciona una imagen para verla en detalle.</p>
+      </div>
+      <div class="gallery-intro"><p>Mirar con atención también significa reconocer todo aquello que hace única a una persona.</p></div>
+      <div class="gallery-block" aria-label="Galería de María Elena">
+        <h3 class="gallery-name">María Elena</h3>
+        <div class="photo-gallery">
+          <button class="gallery-item gallery-tall photo-placeholder photo-three" data-title="María Elena · Fotografía 1" data-photo="assets/fotos/maria-elena-01.jpg" data-pos="center 15%" data-collage-photo="assets/fotos/maria-elena-01-collage.jpg" data-description="María Elena junto a su hijo, el día de su grado, en 2009." aria-label="Ampliar fotografía 1 de María Elena"><span class="gallery-overlay">Ver fotografía ↗</span></button>
+          <button class="gallery-item gallery-wide photo-placeholder photo-four" data-title="María Elena · Fotografía 2" data-photo="assets/fotos/maria-elena-02.jpg" data-pos="center 25%" data-description="" aria-label="Ampliar fotografía 2 de María Elena"><span class="gallery-overlay">Ver fotografía ↗</span></button>
+          <button class="gallery-item photo-placeholder photo-five" data-title="María Elena · Fotografía 3" data-photo="assets/fotos/maria-elena-03.jpg" data-pos="center 17%" data-description="" aria-label="Ampliar fotografía 3 de María Elena"><span class="gallery-overlay">Ver fotografía ↗</span></button>
+          <button class="gallery-item photo-placeholder photo-six" data-title="María Elena · Fotografía 4" data-photo="assets/fotos/maria-elena-04.jpg" data-pos="center 18%" data-description="Fotografía antigua de María Elena." aria-label="Ampliar fotografía 4 de María Elena"><span class="gallery-overlay">Ver fotografía ↗</span></button>
+        </div>
+      </div>
+      <div class="gallery-block" aria-label="Galería de Erika">
+        <h3 class="gallery-name">Erika</h3>
+        <div class="photo-gallery">
+          <button class="gallery-item gallery-tall photo-placeholder photo-three" data-title="Erika · Fotografía 1" data-photo="assets/fotos/erika-01.jpg" data-pos="center 22%" data-description="" aria-label="Ampliar fotografía 1 de Erika"><span class="gallery-overlay">Ver fotografía ↗</span></button>
+          <button class="gallery-item gallery-wide photo-placeholder photo-four" data-title="Erika · Fotografía 2" data-photo="assets/fotos/erika-02.jpg" data-pos="center 12%" data-description="" aria-label="Ampliar fotografía 2 de Erika"><span class="gallery-overlay">Ver fotografía ↗</span></button>
+          <button class="gallery-item photo-placeholder photo-five" data-title="Erika · Fotografía 3" data-photo="assets/fotos/erika-03.jpg" data-pos="center 43%" data-description="" aria-label="Ampliar fotografía 3 de Erika"><span class="gallery-overlay">Ver fotografía ↗</span></button>
+          <button class="gallery-item photo-placeholder photo-six" data-title="Erika · Fotografía 4" data-photo="assets/fotos/erika-04.jpg" data-pos="center 26%" data-description="Erika con su hijo Emiliano." aria-label="Ampliar fotografía de Erika junto a su hijo Emiliano"><span class="gallery-overlay">Ver fotografía ↗</span></button>
+        </div>
+      </div>
+      <div class="closing-thought"><span class="closing-star" aria-hidden="true"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></span><p>Detrás de cada madre hay una mujer con nombre, gustos y sueños propios.<br><em>Y esa mujer también merece ser conocida.</em></p></div>
+      <div class="transition-line"><span>Las historias están hechas de muchas piezas.</span><a href="#transformacion" class="text-link">Reunir los fragmentos <b>→</b></a></div>
+    </section>
+
+    <section class="story-section transformation-section section-pad" id="transformacion" aria-labelledby="transformation-title">
+      <div class="section-kicker">NODO 04 / COMPONER</div>
+      <div class="story-heading">
+        <div><h2 id="transformation-title">Transformación<span class="period">.</span></h2><p class="lead">Una historia cambia según los fragmentos que elegimos mirar y la forma en que decidimos reunirlos.</p></div>
+        <p class="side-note">COLLAGE INTERACTIVO<br>Tu composición, tu manera de mirar.</p>
+      </div>
+      <div class="collage-instructions"><span class="instruction-icon" aria-hidden="true"><svg class="" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15 15 3M3 21 21 3M9 21 21 9"/></svg></span><p><strong>Elige una pieza. Dale un lugar.</strong><br>Selecciona una pieza de la colección y luego toca el lienzo para ubicarla. También puedes arrastrarla. Mueve las piezas para crear una composición propia.</p></div>
+      <div class="collage-layout">
+        <aside class="piece-panel" aria-label="Piezas disponibles para el collage">
+          <div class="panel-heading"><h3>Piezas disponibles</h3><span id="pieceCount">3 colecciones</span></div>
+          <p class="panel-hint" id="panelHint">Elige una colección y luego una pieza para tu composición.</p>
+          <div class="piece-tray" id="pieceTray">
+            <button type="button" class="collection-card collection-photos" data-collection="photos"><strong>Fotografías</strong><small>De las dos galerías</small><span class="collection-go" aria-hidden="true">→</span></button>
+            <button type="button" class="collection-card collection-symbols" data-collection="symbols"><strong>Símbolos</strong><small>De los cuatro nodos</small><span class="collection-go" aria-hidden="true">→</span></button>
+            <button type="button" class="collection-card collection-logos" data-collection="logos"><strong>Logos</strong><small>Identidad del proyecto e instituciones</small><span class="collection-go" aria-hidden="true">→</span></button>
+          </div>
+          <div class="piece-picker" id="piecePicker" hidden>
+            <button type="button" class="picker-back" id="pickerBack">← Volver</button>
+            <p class="picker-title" id="pickerTitle"></p>
+            <div class="picker-grid" id="pickerGrid"></div>
+          </div>
+        </aside>
+        <div class="canvas-side">
+          <div class="canvas-toolbar"><span><i class="status-dot"></i> SUPERFICIE DE COMPOSICIÓN</span><div><button class="tool-button" id="resetCollage">Reiniciar</button><button class="tool-button" id="finishCollage">Finalizar collage ↗</button></div></div>
+          <div id="collageCanvas" class="collage-canvas" tabindex="0" role="application" aria-label="Lienzo del collage. Selecciona una pieza y toca aquí para colocarla.">
+            <div class="canvas-empty" id="canvasEmpty"><span aria-hidden="true">＋</span><strong>Tu historia empieza aquí</strong><small>Selecciona una pieza y toca el lienzo para colocarla.</small></div>
+          </div>
+          <div class="canvas-footer"><span id="canvasStatus" aria-live="polite">Aún no has colocado piezas.</span><span>Las piezas se pueden mover y retirar.</span></div>
+          <div class="finished-message" id="finishedMessage" hidden>
+            <p>“Cada historia está hecha de muchos momentos. Tú acabas de reunir algunos de ellos, pero detrás de cada pieza hay una experiencia que merece ser escuchada”.</p>
+            <div class="finish-actions"><button class="button button-dark" id="downloadCollage">Descargar composición</button><button class="button button-quiet" id="editCollage">Seguir editando</button></div>
+            <small>La descarga crea una imagen con tu composición.</small>
+          </div>
+        </div>
+      </div>
+      <section class="voices-game" aria-labelledby="voices-game-title">
+        <div class="game-ornament" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="game-copy">
+          <div class="game-kicker">UNA EXPERIENCIA PARA SEGUIR EXPLORANDO</div>
+          <h3 id="voices-game-title">La ruta de las voces<span>.</span></h3>
+          <p class="game-intro">Las historias también se recorren. Te invitamos a emprender un camino interactivo por cuatro estaciones inspiradas en las experiencias de las madres cuidadoras: <strong>Maternidad, Cuidado, Identidad y Transformación.</strong></p>
+          <p>A través de preguntas, pistas y pequeños desafíos, podrás descubrir nuevas perspectivas sobre el cuidado, reconocer las voces que lo hacen posible y reunir fragmentos de historias que merecen ser escuchadas. Cada paso es una oportunidad para explorar, compartir y conectar.</p>
+          <div class="game-meta"><span>01 · EXPLORAR</span><span>02 · DESCUBRIR</span><span>03 · CONECTAR</span></div>
+          <a class="button game-button" href="https://www.instaplay.ai/play/43a45eea?ref=retrocloud274" target="_blank" rel="noopener noreferrer">Jugar «La ruta de las voces» <span aria-hidden="true">↗</span></a>
+          <p class="game-external-note"><span aria-hidden="true">↗</span> Al hacer clic en este botón, se abrirá una nueva pestaña y serás redirigido a Instaplay, una plataforma externa donde se encuentra el juego. Este enlace te lleva directamente a «La ruta de las voces».</p>
+        </div>
+        <div class="game-side" aria-hidden="true">
+          <div class="game-route-line"><i></i><i></i><i></i><i></i></div>
+          <div class="game-station station-one"><small>ESTACIÓN 01</small><strong>Maternidad</strong></div>
+          <div class="game-station station-two"><small>ESTACIÓN 02</small><strong>Cuidado</strong></div>
+          <div class="game-station station-three"><small>ESTACIÓN 03</small><strong>Identidad</strong></div>
+          <div class="game-station station-four"><small>ESTACIÓN 04</small><strong>Transformación</strong></div>
+          <div class="game-side-caption">UN RECORRIDO DE VOCES, VÍNCULOS Y APRENDIZAJES</div>
+        </div>
+      </section>
+      <div class="closing-thought"><span class="closing-star" aria-hidden="true"><svg class="" viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15 15 3M3 21 21 3M9 21 21 9"/></svg></span><p>Una historia no cabe en una sola imagen.<br><em>Pero cada fragmento merece un lugar.</em></p></div>
+    </section>
+
+    <section class="credits section-pad" id="creditos" aria-label="Créditos y logotipos">
+      <div class="credits-copy"><h2>Gracias por acercarte<br>a estas historias.</h2><p>Esta experiencia se construye desde el respeto, la escucha y el reconocimiento de cada protagonista.</p><p class="credits-author">Autora del proyecto: <strong>Valeria González Osorio</strong></p></div>
+      <div class="logo-slots">
+        <figure class="logo-slot"><img src="assets/logos/voces-proyecto.png" alt="Logotipo del proyecto Voces" loading="lazy"><figcaption>Voces<br>Detrás del cuidado, una historia</figcaption></figure>
+        <figure class="logo-slot"><img src="assets/logos/politecnico.png" alt="Logotipo del Politécnico Colombiano Jaime Isaza Cadavid" loading="lazy"><figcaption>Politécnico Colombiano<br>Jaime Isaza Cadavid</figcaption></figure>
+        <figure class="logo-slot"><img src="assets/logos/sindis.png" alt="Logotipo de SINDIS, Semillero de Investigación en Discapacidad" loading="lazy"><figcaption>SINDIS<br>Semillero de Investigación en Discapacidad</figcaption></figure>
+        <figure class="logo-slot logo-slot-amor"><img src="assets/logos/yo-cuido-con-amor.svg" alt="Logotipo Yo cuido con AMOR" loading="lazy"><figcaption>Madres Cuidadoras<br>Yo cuido con AMOR</figcaption></figure>
+      </div>
+      <div class="footer-bottom"><span>Voces · Detrás del cuidado, una historia.</span><a href="#inicio">Volver al inicio ↑</a></div>
+    </section>
+  </main>
+
+  <dialog class="photo-dialog" id="photoDialog" aria-labelledby="dialogTitle">
+    <button class="dialog-close" id="closeDialog" aria-label="Cerrar fotografía">×</button>
+    <div id="dialogPhoto" class="dialog-photo photo-placeholder"><span>FOTOGRAFÍA<br>POR INCORPORAR</span></div>
+    <div class="dialog-copy"><span class="tag">GALERÍA / IDENTIDAD</span><h2 id="dialogTitle">Una historia por descubrir</h2><p id="dialogDescription"></p></div>
+  </dialog>
+  <script src="script.js"></script>
+  <script src="pantallas.js"></script>
+</body>
+</html>
