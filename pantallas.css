@@ -388,3 +388,13 @@ html.deck-mode .maternity .section-kicker::after{background:var(--yellow)}
 .identity-section .closing-thought p,.identity-section .closing-thought .closing-star{color:var(--blue)}
 .identity-section .closing-thought em{color:#33466b}
 @media(max-width:700px){.story-section:not(.transformation-section) .closing-thought{gap:14px}.closing-thought cite{font-size:11px}}
+
+/* ---------- 19. Modo scroll continuo (clase .scroll-mode) ---------- */
+/* Al usar el menú, cada sección queda justo debajo del encabezado fijo. */
+html.scroll-mode{scroll-padding-top:76px}
+html.scroll-mode section{scroll-margin-top:0}
+@media(max-width:700px){html.scroll-mode{scroll-padding-top:66px}}
+/* Rayita amarilla de los títulos pequeños de cada nodo */
+html.scroll-mode .section-kicker::after{content:"";display:inline-block;vertical-align:middle;width:46px;height:2px;margin-left:14px;background:var(--yellow)}
+html.scroll-mode .identity-section .section-kicker::after{background:var(--blue)}
+html.scroll-mode .period{display:inline-block}
