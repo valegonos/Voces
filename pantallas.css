@@ -1,0 +1,390 @@
+/* ==========================================================
+   PANTALLAS + EFECTOS  ·  Archivo adicional
+   No modifica styles.css: solo se activa cuando pantallas.js
+   añade la clase .deck-mode al <html>. Sin JS, la página sigue
+   funcionando como scroll continuo.
+   ========================================================== */
+
+:root{--dk-top:76px}
+@media(max-width:700px){:root{--dk-top:66px}}
+
+/* ---------- 1. Estructura: una pantalla por vez ---------- */
+html.deck-mode,html.deck-mode body{height:100%;overflow:hidden}
+html.deck-mode main#contenido{position:fixed;left:0;right:0;bottom:0;top:var(--dk-top);overflow:hidden}
+html.deck-mode .screen{position:absolute;inset:0;display:none;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;outline:none;min-height:0}
+html.deck-mode .screen.is-active{display:block}
+html.deck-mode .hero.screen.is-active{display:grid}
+html.deck-mode .route.screen.is-active,
+html.deck-mode .credits.screen.is-active{display:flex;flex-direction:column}
+html.deck-mode .route>.section-kicker,
+html.deck-mode .credits>.credits-copy{margin-top:auto}
+html.deck-mode .route>:last-child,
+html.deck-mode .credits>.footer-bottom{margin-bottom:auto}
+html.deck-mode .credits>.footer-bottom{margin-top:0}
+@media(max-width:700px){html.deck-mode .hero.screen.is-active{display:block}}
+
+/* ---------- 2. Cortina de transición entre pantallas ---------- */
+.dk-wipe{position:fixed;left:0;right:0;bottom:0;top:var(--dk-top);z-index:26;visibility:hidden;pointer-events:none;display:flex;align-items:center;justify-content:center;border-top:3px solid var(--yellow);will-change:transform}
+.dk-tone-blue{background:var(--blue);color:#fff}
+.dk-tone-green{background:var(--green);color:#fff}
+.dk-tone-yellow{background:var(--yellow);color:var(--blue)}
+.dk-tone-cream{background:var(--cream);color:var(--blue)}
+.dk-wipe-label{text-align:center;padding:0 24px;opacity:0}
+.dk-wipe-num{display:block;font-size:11px;letter-spacing:.2em;font-weight:700;opacity:.8;margin-bottom:12px}
+.dk-wipe-title{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(34px,6vw,76px);letter-spacing:-.03em;line-height:1.1}
+.dk-wipe-title::after{content:"";display:block;width:56px;height:3px;background:currentColor;margin:20px auto 0;opacity:.6}
+
+/* ---------- 3. Barra de progreso ---------- */
+.dk-progress{position:fixed;left:0;right:0;top:var(--dk-top);height:3px;z-index:24;background:rgba(20,46,98,.12);pointer-events:none}
+.dk-progress i{display:block;height:100%;background:var(--yellow);transform-origin:left;transform:scaleX(var(--p,.14));transition:transform .7s cubic-bezier(.7,0,.3,1)}
+.dk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- 5. Entrada escalonada del contenido de cada pantalla ---------- */
+@keyframes dkRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes dkPop{from{opacity:0;transform:translateY(24px) scale(.93)}to{opacity:1;transform:none}}
+@keyframes dkZoom{from{scale:1.14}to{scale:1.04}}
+@keyframes dkGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes dkBounce{0%{transform:scale(0) translateY(10px)}60%{transform:scale(1.5) translateY(-6px)}100%{transform:scale(1) translateY(0)}}
+
+html.deck-mode .screen.is-active>:not(.hero-art):not(.hero-copy):not(.dk-visited){animation:dkRise .75s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*85ms + var(--dk-base,120ms))}
+html.deck-mode .screen.is-active .hero-copy>*{animation:dkRise .85s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*110ms + var(--dk-base,120ms) + 80ms)}
+html.deck-mode .screen.is-active .node-card,
+html.deck-mode .screen.is-active .audio-card,
+html.deck-mode .screen.is-active .clip-card,
+html.deck-mode .screen.is-active .gallery-item,
+html.deck-mode .screen.is-active .logo-slot,
+html.deck-mode .screen.is-active .piece-option{animation:dkPop .65s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*80ms + var(--dk-base,120ms) + 300ms)}
+html.deck-mode .screen.is-active .dk-visited{animation:dkRise .6s backwards;animation-delay:calc(var(--dk-base,120ms) + 700ms)}
+
+/* Portada: zoom lento + paralaje con el puntero (propiedades individuales, no pisan estilos) */
+html.deck-mode .hero-art{translate:calc(var(--px,0)*-8px) calc(var(--py,0)*-6px);transition:translate .4s ease-out}
+html.deck-mode .hero.is-active .hero-art{animation:dkZoom 16s ease-out both}
+html.deck-mode .hero .button-yellow span{display:inline-block;animation:dkNudge 1.8s ease-in-out infinite}
+@keyframes dkNudge{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,3px)}}
+
+/* Encabezados: línea que se dibuja y punto que rebota */
+html.deck-mode .section-kicker::after{content:"";display:inline-block;vertical-align:middle;width:46px;height:2px;margin-left:14px;background:var(--yellow);transform-origin:left;transform:scaleX(1)}
+html.deck-mode .screen.is-active .section-kicker::after{animation:dkGrow .9s cubic-bezier(.7,0,.3,1) backwards;animation-delay:calc(var(--dk-base,120ms) + 400ms)}
+html.deck-mode .period{display:inline-block}
+html.deck-mode .screen.is-active .period{animation:dkBounce .7s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--dk-base,120ms) + 600ms)}
+
+/* ---------- 6. Pantalla "El recorrido": hilo, brillo y nodos visitados ---------- */
+.node-map{position:relative}
+.node-map::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:repeating-linear-gradient(90deg,var(--green) 0 8px,transparent 8px 16px);transform-origin:left}
+html.deck-mode .route.is-active .node-map::before{animation:dkGrow 1.4s cubic-bezier(.7,0,.3,1) backwards;animation-delay:calc(var(--dk-base,120ms) + 500ms)}
+.node-card{isolation:isolate}
+.node-card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.34),transparent 58%);opacity:0;transition:opacity .3s;pointer-events:none}
+.node-card:hover::before{opacity:1}
+.node-card:hover{scale:1.025}
+.node-card{transition:transform .2s,scale .25s,box-shadow .3s}
+.node-card:hover{box-shadow:0 18px 38px rgba(20,46,98,.24)}
+.node-symbol{display:inline-block;align-self:flex-start;translate:calc(var(--dx,0)*10px) calc(var(--dy,0)*10px);transition:translate .2s ease-out,rotate .5s}
+.node-card:hover .node-symbol{rotate:12deg}
+.node-arrow{transition:transform .25s}
+.node-card:hover .node-arrow{transform:translate(4px,-4px)}
+.node-card.visited::after{content:"✓ VISITADO";position:absolute;right:18px;bottom:16px;font-size:9px;letter-spacing:.14em;font-weight:700;padding:4px 8px;border:1px solid currentColor;border-radius:2px;opacity:.85}
+html.deck-mode .screen.is-active .node-card.dk-next{animation:dkPop .65s cubic-bezier(.2,.8,.2,1) backwards,dkPulse 2.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*80ms + var(--dk-base,120ms) + 300ms),calc(var(--dk-base,120ms) + 1500ms)}
+@keyframes dkPulse{0%,100%{box-shadow:0 0 0 0 rgba(243,203,78,0)}50%{box-shadow:0 0 0 7px rgba(243,203,78,.55)}}
+.dk-visited{font-size:11px;letter-spacing:.06em;color:var(--green);margin:22px 0 0;font-weight:700}
+.dk-visited.done{color:var(--blue)}
+
+/* ---------- 7. Efectos en los contenidos de cada nodo ---------- */
+/* Audio: foto que respira y ecualizador mientras suena */
+.audio-card{transition:box-shadow .4s,transform .4s}
+.audio-card.is-playing{box-shadow:0 18px 42px rgba(20,46,98,.2)}
+.audio-photo img{transition:scale 7s ease-out}
+.audio-card:hover .audio-photo img{scale:1.04}
+.audio-card.is-playing .audio-photo img{scale:1.1}
+.audio-photo::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 var(--yellow)}
+.audio-card.is-playing .audio-photo::after{animation:dkRing 1.8s ease-in-out infinite}
+@keyframes dkRing{0%,100%{box-shadow:inset 0 0 0 0 rgba(243,203,78,0)}50%{box-shadow:inset 0 0 0 6px rgba(243,203,78,.9)}}
+.dk-eq{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;align-items:flex-end;gap:3px;height:26px;padding:6px 8px;background:var(--blue);border-radius:3px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.dk-eq i{width:3px;height:100%;background:var(--yellow);transform-origin:bottom;transform:scaleY(.25)}
+.audio-card.is-playing .dk-eq{opacity:1;transform:none}
+.audio-card.is-playing .dk-eq i{animation:dkEq .9s ease-in-out infinite}
+.dk-eq i:nth-child(2){animation-delay:-.3s!important}
+.dk-eq i:nth-child(3){animation-delay:-.6s!important}
+.dk-eq i:nth-child(4){animation-delay:-.15s!important}
+@keyframes dkEq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+
+/* Banda de cita: destello lento */
+.quote-band{position:relative;overflow:hidden}
+.quote-band::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.1) 50%,transparent 60%);translate:-100% 0;animation:dkSweep 7s ease-in-out 1.5s infinite}
+@keyframes dkSweep{0%{translate:-100% 0}45%,100%{translate:100% 0}}
+.quote-mark{display:inline-block;animation:dkFloat 5s ease-in-out infinite}
+
+/* Video: botón que late */
+.play-outline{animation:dkPulseRing 2.2s ease-out infinite}
+@keyframes dkPulseRing{0%{box-shadow:0 0 0 0 rgba(243,203,78,.55)}100%{box-shadow:0 0 0 18px rgba(243,203,78,0)}}
+.clip-card{transition:background .3s,padding-left .3s}
+.clip-card:hover{background:rgba(255,255,255,.05);padding-left:12px}
+
+/* Galería: destello al pasar */
+.gallery-item::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);translate:-120% 0;transition:translate .8s ease}
+.gallery-item:hover::before,.gallery-item:focus-visible::before{translate:120% 0}
+.gallery-overlay{z-index:2}
+.photo-dialog[open]{animation:dkDialog .45s cubic-bezier(.2,.8,.2,1)}
+.photo-dialog[open]::backdrop{animation:dkFade .4s}
+@keyframes dkDialog{from{opacity:0;transform:translateY(30px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes dkFade{from{opacity:0}to{opacity:1}}
+
+/* Collage: piezas que caen, lienzo "armado" y confeti */
+.placed-piece{animation:dkDrop .55s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes dkDrop{from{opacity:0;transform:translateY(-26px) rotate(-6deg) scale(.7)}to{opacity:1;transform:none}}
+.placed-piece:active{scale:1.05;box-shadow:0 14px 30px rgba(24,43,53,.28)}
+.piece-option{transition:outline .15s,transform .15s,box-shadow .25s}
+.piece-option:hover{box-shadow:0 8px 18px rgba(20,46,98,.2)}
+.collage-layout:has(.piece-option.selected) .collage-canvas{cursor:copy;outline:2px dashed var(--green)}
+.canvas-empty>span{animation:dkFloat 4s ease-in-out infinite}
+.dk-confetti{position:absolute;top:35%;left:50%;width:9px;height:14px;z-index:50;pointer-events:none;border-radius:1px}
+.finished-message:not([hidden]){animation:dkRise .6s cubic-bezier(.2,.7,.2,1)}
+
+/* Cierre y créditos */
+.closing-star{display:inline-block;animation:dkSpin 12s linear infinite}
+@keyframes dkSpin{to{rotate:360deg}}
+.logo-slot{transition:border-color .3s,background .3s,transform .3s}
+.logo-slot:hover{border-color:var(--yellow);background:rgba(255,255,255,.05)}
+
+/* ---------- 8. Detalles de interacción ---------- */
+.button,.tool-button{position:relative;overflow:hidden}
+.dk-ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.28;pointer-events:none;transform:scale(0);animation:dkRipple .65s ease-out forwards}
+@keyframes dkRipple{to{transform:scale(1);opacity:0}}
+.text-link b{display:inline-block;transition:transform .25s}
+.text-link:hover b{transform:translateY(4px)}
+@media(min-width:701px){
+  .site-nav a{position:relative}
+  .site-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--yellow);scale:0 1;transition:scale .3s}
+  .site-nav a:hover::after,.site-nav a.active::after{scale:1 1}
+}
+html.deck-mode .screen:focus{outline:none}
+
+@media(prefers-reduced-motion:reduce){
+  html.deck-mode *,html.deck-mode *::before,html.deck-mode *::after{animation:none!important}
+}
+
+/* ---------- 9. Encuadres de imagen: bordes redondeados y sombra ---------- */
+.audio-card{border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(20,46,98,.14)}
+.audio-photo,.audio-photo img{border-radius:18px 0 0 18px}
+@media(max-width:980px){.audio-photo,.audio-photo img{border-radius:18px 18px 0 0}}
+@media(max-width:700px) and (min-width:391px){.audio-photo,.audio-photo img{border-radius:18px 0 0 18px}}
+@media(max-width:390px){.audio-photo,.audio-photo img{border-radius:18px 18px 0 0}}
+.gallery-item{border-radius:16px;box-shadow:0 12px 28px rgba(20,46,98,.18)}
+.gallery-item:hover{box-shadow:0 18px 38px rgba(20,46,98,.26)}
+.photo-dialog{border-radius:20px;overflow:hidden;box-shadow:0 24px 80px rgba(9,19,45,.45)}
+.dialog-photo{border-radius:20px 20px 0 0}
+.piece-photo{border-radius:10px;box-shadow:0 6px 16px rgba(20,46,98,.16)}
+.placed-piece.kind-photo{border-radius:10px}
+
+/* ---------- 10. Notas laterales (COLLAGE INTERACTIVO, etc.) un poco más grandes ---------- */
+.side-note{font-size:12px;line-height:1.9;letter-spacing:.12em;min-width:240px;padding-left:18px;border-left-width:3px}
+@media(max-width:700px){.side-note{font-size:11px;min-width:0;max-width:300px}}
+
+/* ---------- 11. Dos testimonios y dos galerías (proyecto Voces) ---------- */
+/* Tres tarjetas de audio en una fila: foto arriba, contenido abajo. */
+@media(min-width:981px){
+  .audio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .audio-card{grid-template-columns:1fr}
+  .audio-photo{min-height:300px}
+  .audio-photo,.audio-photo img{border-radius:18px 18px 0 0}
+}
+/* Una galería por madre. */
+.gallery-block+.gallery-block{margin-top:34px}
+.gallery-name{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--blue);margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--yellow);display:inline-block}
+
+/* Portada: "Voces" como título y la frase como subtítulo, en una sola línea. */
+.hero h1 .hero-tagline{display:block;font-size:.3em;line-height:1.25;letter-spacing:-.01em;margin-top:.45em;font-weight:500}
+
+/* ---------- 12. Ajustes de portada y nodos ---------- */
+.hero-bottom{justify-content:flex-end}
+.button .click-icon{flex:none;display:block}
+html.deck-mode .hero .button-yellow .click-icon{animation:none}
+.node-symbol{line-height:1;margin-top:0;margin-bottom:auto;padding-bottom:18px}
+.node-symbol svg{display:block;width:44px;height:44px}
+@media(max-width:700px){.node-symbol svg{width:36px;height:36px}}
+
+/* ---------- 13. Ajustes por nodo (Voces) ---------- */
+/* Flechas de transición hacia la derecha */
+.text-link:hover b{transform:translateX(4px)}
+.care-section .text-link b{color:var(--yellow)}
+/* Cita de Maternidad: comillas amarillas como parte del texto y autora */
+.quote-band blockquote{margin:0}
+.quote-band .q{color:var(--yellow)}
+.quote-band cite{display:block;margin-top:14px;font-style:normal;font-size:12px;letter-spacing:.06em;color:#d0d8e6}
+.quote-band cite strong{color:#fff;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+/* Cuidado: resumen del documental con marcas */
+.doc-checks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.doc-checks li{font-size:13px;line-height:1.6;color:#fff;display:flex;gap:10px;align-items:flex-start}
+.doc-checks li::before{content:"✓";color:var(--yellow);font-weight:700;flex:none}
+.care-section .tag-light{color:#e6f2ea}
+/* Créditos */
+@media(min-width:701px){.logo-slots{grid-template-columns:repeat(4,1fr)}}
+.credits-author{margin-top:26px;font-size:13px;color:#d1d9e7}
+.credits-author strong{color:var(--yellow);font-weight:700}
+
+/* ---------- 14. Portada: la línea nunca se cruza con el texto ---------- */
+.hero{grid-template-rows:1fr auto}
+.hero-copy{padding-bottom:40px}
+.hero-bottom{position:static;grid-column:1/-1;margin:0 clamp(24px,5vw,76px) 0 clamp(24px,8vw,120px);padding:16px 0 18px;z-index:1;position:relative;left:auto;right:auto;bottom:auto}
+@media(max-width:700px){.hero-copy{padding-bottom:36px}.hero-bottom{margin:0 24px}}
+
+/* ---------- 15. Cuidado: texto de transición legible sobre verde ---------- */
+.care-section .transition-line{color:#e6f2ea}
+.care-section .transition-line>span{color:#e6f2ea}
+
+/* ---------- 16. Identidad: fondo amarillo (color de su nodo) ---------- */
+.identity-section .section-kicker,.identity-section .lead,.identity-section .side-note,.identity-section .transition-line,.identity-section .transition-line>span{color:var(--blue)}
+.identity-section .side-note{border-left-color:var(--blue)}
+.identity-section .gallery-name{border-bottom-color:var(--blue)}
+.identity-section .transition-line{border-color:rgba(20,46,98,.3)}
+.identity-section .text-link b{color:var(--blue)}
+html.deck-mode .identity-section .section-kicker::after{background:var(--blue)}
+.gallery-item.has-photo .photo-label,.dialog-photo.has-photo>span{display:none}
+
+/* ---------- 17. Transformación: símbolo y collage con colecciones ---------- */
+.instruction-icon svg{display:block;width:24px;height:24px}
+.closing-star{display:inline-block;line-height:0}
+.closing-star svg{display:block;width:42px;height:42px}
+.piece-tray{grid-template-columns:1fr}
+.collection-card{position:relative;text-align:left;border:1px solid var(--line);background:#fff;color:var(--blue);padding:16px 40px 16px 16px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:transform .15s,border-color .15s}
+.collection-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.collection-card strong{font-family:var(--serif);font-size:19px;font-weight:500}
+.collection-card small{font-size:10px;color:var(--muted)}
+.collection-photos{background:#e3ece5}
+.collection-symbols{background:#fbefc3}
+.collection-go{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px}
+.picker-back{background:none;border:0;color:var(--blue);font-size:11px;font-weight:700;cursor:pointer;padding:0 0 8px}
+.picker-title{font-family:var(--serif);font-size:16px;color:var(--blue);margin:0 0 10px}
+.picker-grid{max-height:430px;overflow-y:auto;padding-right:4px}
+.picker-group+.picker-group{margin-top:14px}
+.picker-group h4{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.picker-photos{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.piece-thumb{min-height:0;aspect-ratio:4/3;padding:0;align-items:center;justify-content:center;cursor:pointer}
+.piece-thumb>span{font-size:9px}
+.picker-symbols{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.piece-symbol{background:#fff;border-color:#ccd2cc;color:var(--blue);align-items:center;text-align:center;gap:6px;cursor:pointer}
+.piece-symbol svg{width:40px;height:40px}
+.piece-symbol small{font-size:10px;margin:0;opacity:1}
+.placed-piece.kind-photo{background:#fff;border:0;padding:6px 6px 8px;min-height:0;max-width:none;width:150px;text-align:left}
+.placed-piece .piece-visual{width:100%;aspect-ratio:4/3;display:grid;place-items:center}
+.placed-piece .piece-visual>span{display:none}
+.placed-piece .piece-caption{font-size:9px;color:var(--blue);margin-top:6px;line-height:1.2}
+.placed-piece.kind-symbol{background:none;box-shadow:none;padding:6px;min-width:0;min-height:0;width:72px;color:var(--blue)}
+.placed-piece.kind-symbol svg{display:block;width:60px;height:60px}
+.placed-piece.kind-symbol .remove-piece{background:rgba(255,255,255,.85)}
+.piece-tray[hidden],.piece-picker[hidden],.canvas-empty[hidden]{display:none!important}
+.picker-grid{padding-bottom:6px}
+
+/* ---------- Créditos: logotipos oficiales ---------- */
+.logo-slot{margin:0;border:1px solid rgba(255,255,255,.18);background:var(--paper);color:var(--blue);min-height:210px;gap:16px;justify-content:space-between}
+.logo-slot img{display:block;max-width:100%;width:auto;height:112px;object-fit:contain;margin:auto 0}
+.logo-slot figcaption{font-size:11px;line-height:1.5;letter-spacing:.04em;color:var(--muted);text-align:center}
+.logo-slot:hover{border-color:var(--yellow);background:#fff}
+.logo-slot-amor img{height:124px}
+@media(max-width:700px){.logo-slot{min-height:170px}.logo-slot img{height:92px}.logo-slot-amor img{height:100px}}
+
+.collection-logos{background:#e7e9f1}
+.picker-logos{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.piece-logo{background:#fff;border:1px solid #ccd2dc;color:var(--blue);padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;min-height:116px}
+.piece-logo img{width:100%;height:72px;object-fit:contain}
+.piece-logo small{font-size:10px;text-align:center}
+.placed-piece.kind-logo{background:#fff;border:1px solid #d9dce3;border-radius:9px;padding:8px;width:130px;min-height:0;display:flex;align-items:center;justify-content:center}
+.placed-piece.kind-logo img{display:block;width:100%;height:76px;object-fit:contain}
+.placed-piece.kind-logo .remove-piece{position:absolute}
+@media(max-width:700px){.placed-piece.kind-logo{width:110px}}
+
+
+/* Maternidad: azul institucional como color protagonista; texto y acentos
+   claros para conservar contraste y la misma familia visual de los nodos. */
+.maternity{background:var(--blue);color:#fff}
+.maternity .story-heading h2{color:#fff}
+.maternity .story-heading .period{color:var(--yellow)}
+.maternity .lead,.maternity .side-note{color:#e3e9f4}
+.maternity .side-note{border-left-color:var(--yellow)}
+.maternity .quote-band{background:var(--cream);color:var(--blue)}
+.maternity .quote-mark{color:var(--green)}
+.maternity .audio-card{border-color:rgba(255,255,255,.28)}
+.maternity .transition-line{border-top-color:rgba(255,255,255,.3);color:#d8e0ef}
+.maternity .transition-line .text-link{color:#fff}
+.maternity .transition-line .text-link b{color:var(--yellow)}
+.maternity .section-kicker{color:var(--yellow)}
+html.deck-mode .maternity .section-kicker::after{background:var(--yellow)}
+.placed-piece img{pointer-events:none;user-select:none;-webkit-user-drag:none}
+
+
+/* Cita de Maternidad: contraste legible sobre el fondo blanco hueso. */
+.maternity .quote-band cite{color:#33466b}
+.maternity .quote-band cite strong{color:var(--blue)}
+
+/* Juego complementario: La ruta de las voces. */
+.voices-game{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:clamp(28px,6vw,84px);align-items:center;margin-top:clamp(64px,8vw,108px);padding:clamp(26px,5vw,58px);background:linear-gradient(128deg,#142e62 0%,#203e78 100%);color:#fff;box-shadow:0 20px 48px rgba(20,46,98,.16)}
+.voices-game::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background:radial-gradient(circle at 10% 15%,rgba(243,203,78,.5),transparent 28%),radial-gradient(circle at 88% 90%,rgba(130,169,145,.45),transparent 32%)}
+.game-copy{max-width:680px}
+.game-kicker{font-size:9px;letter-spacing:.17em;font-weight:700;color:#f3cb4e;margin-bottom:16px}
+.voices-game h3{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4vw,52px);line-height:1.08;letter-spacing:-.03em;color:#fff;margin:0 0 18px}
+.voices-game h3 span{color:var(--yellow)}
+.voices-game p{font-size:13px;line-height:1.8;color:#dce4f1;max-width:620px;margin:0 0 13px}
+.voices-game .game-intro{font-size:15px;color:#fff;line-height:1.75}
+.voices-game .game-intro strong{color:#f3cb4e;font-weight:600}
+.game-meta{display:flex;flex-wrap:wrap;gap:9px 20px;margin:23px 0 25px;color:#c6d3e8;font-size:8px;letter-spacing:.12em;font-weight:700}
+.game-button{background:var(--yellow);color:var(--blue);text-decoration:none;padding:14px 19px;min-height:48px;gap:22px;box-shadow:0 7px 20px rgba(0,0,0,.15)}
+.game-button span{font-size:17px;transition:transform .2s}
+.game-button:hover{background:#ffda68}
+.game-button:hover span{transform:translate(3px,-3px)}
+.voices-game .game-external-note{display:flex;gap:9px;align-items:flex-start;margin-top:15px;margin-bottom:0;font-size:10px;line-height:1.6;color:#c5d2e7;max-width:510px}
+.game-external-note span{color:var(--yellow);font-size:14px;line-height:1.2}
+.game-side{position:relative;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;padding:8px 0 4px 30px}
+.game-route-line{position:absolute;left:8px;top:22px;bottom:42px;width:2px;background:repeating-linear-gradient(to bottom,rgba(243,203,78,.9) 0 7px,transparent 7px 14px)}
+.game-route-line i{position:absolute;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--yellow);border:3px solid #203e78;box-shadow:0 0 0 1px rgba(243,203,78,.5)}
+.game-route-line i:nth-child(1){top:0}.game-route-line i:nth-child(2){top:33%}.game-route-line i:nth-child(3){top:66%}.game-route-line i:nth-child(4){bottom:0}
+.game-station{position:relative;display:flex;flex-direction:column;gap:3px;padding:10px 14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);backdrop-filter:blur(4px);transition:transform .25s,border-color .25s,background .25s}
+.game-station::before{content:"";position:absolute;left:-29px;top:50%;width:20px;height:1px;background:rgba(243,203,78,.8)}
+.game-station small{font-size:8px;letter-spacing:.14em;color:#f3cb4e}
+.game-station strong{font-family:var(--serif);font-size:20px;font-weight:500;color:#fff}
+.game-station:hover{transform:translateX(5px);border-color:rgba(243,203,78,.65);background:rgba(255,255,255,.12)}
+.game-side-caption{font-size:7px;letter-spacing:.15em;color:#aebfda;margin-top:12px}
+.game-ornament{position:absolute;right:25px;top:22px;display:flex;gap:5px;opacity:.8}
+.game-ornament span{display:block;width:4px;height:18px;border-radius:5px;background:var(--yellow);transform:rotate(24deg)}
+.game-ornament span:nth-child(2){height:27px;transform:rotate(-18deg)}
+.game-ornament span:nth-child(3){height:13px;transform:rotate(18deg)}
+@media(max-width:760px){.voices-game{grid-template-columns:1fr;gap:28px;padding:28px 22px}.game-side{min-height:300px;padding-left:26px}.game-ornament{right:17px;top:17px}.voices-game .game-intro{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.game-station,.game-button span{transition:none}}
+
+/* ---------- 18. Foto ampliada completa (sin recorte) ---------- */
+.dialog-photo.has-photo{height:min(68vh,640px)}
+
+
+/* ---------- 14. Biografías de las madres (antes de los testimonios) ---------- */
+.bio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:22px}
+.bio-card{display:grid;grid-template-columns:.8fr 1.2fr;background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(20,46,98,.14);min-width:0}
+.bio-photo{min-height:280px;border-radius:18px 0 0 18px}
+.bio-content{padding:26px 24px}
+.bio-content h3{font-family:var(--serif);font-size:26px;font-weight:500;line-height:1.2;color:var(--blue);margin:12px 0 14px}
+.bio-content p{font-size:13px;line-height:1.75;color:var(--muted);margin:0 0 11px}
+.bio-content p:last-child{margin-bottom:0}
+.bio-content .tag{color:var(--green)}
+/* Las tarjetas de audio quedan separadas, solo con el testimonio */
+.audio-card{grid-template-columns:1fr}
+@media(max-width:980px){
+  .bio-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .bio-card{grid-template-columns:1fr}
+  .bio-photo{min-height:260px;border-radius:18px 18px 0 0}
+  .bio-content{padding:20px}
+}
+
+
+/* ---------- 15. Frase de cierre en cada nodo ---------- */
+.story-section:not(.transformation-section) .closing-thought{padding:clamp(36px,5vw,56px) 0 0;margin-bottom:0;justify-content:flex-start}
+.closing-thought cite{display:block;margin-top:12px;font-style:normal;font-size:12px;letter-spacing:.06em}
+.closing-thought cite strong{letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+.closing-thought>div{max-width:760px}
+.closing-thought .closing-star{flex:none}
+.maternity .closing-thought p,.maternity .closing-thought cite,.maternity .closing-thought cite strong{color:#fff}
+.maternity .closing-thought .closing-star{color:var(--yellow)}
+.care-section .closing-thought p,.care-section .closing-thought em{color:#fff}
+.care-section .closing-thought em{color:var(--yellow)}
+.care-section .closing-thought .closing-star{color:var(--yellow)}
+.identity-section .closing-thought p,.identity-section .closing-thought .closing-star{color:var(--blue)}
+.identity-section .closing-thought em{color:#33466b}
+@media(max-width:700px){.story-section:not(.transformation-section) .closing-thought{gap:14px}.closing-thought cite{font-size:11px}}
