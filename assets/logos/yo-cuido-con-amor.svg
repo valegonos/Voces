@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" role="img" aria-labelledby="t">
+  <title id="t">Yo cuido con AMOR</title>
+  <defs>
+    <linearGradient id="azul" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c33a8"/>
+      <stop offset="1" stop-color="#14248a"/>
+    </linearGradient>
+    <linearGradient id="corazon" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ff5a5f"/>
+      <stop offset="1" stop-color="#d4172a"/>
+    </linearGradient>
+  </defs>
+  <!-- Hexágono: borde naranja + relleno azul -->
+  <polygon points="150,6 290,87 290,253 150,334 10,253 10,87" fill="#e8801f"/>
+  <polygon points="150,22 276,95 276,245 150,318 24,245 24,95" fill="url(#azul)"/>
+  <!-- Texto -->
+  <g fill="#ffffff" font-family="'Arial Rounded MT Bold','Helvetica Neue',Arial,sans-serif" text-anchor="middle">
+    <text x="150" y="146" font-size="26" font-weight="700" letter-spacing="1.5">YO CUIDO CON</text>
+    <text x="44" y="222" font-size="64" font-weight="700" text-anchor="start">AM</text>
+    <text x="251" y="222" font-size="64" font-weight="700" text-anchor="end">R</text>
+  </g>
+  <!-- Corazón en lugar de la O -->
+  <g transform="translate(176 189) scale(.7)">
+    <path d="M0 52 C-34 24 -40 -2 -22 -14 C-10 -22 -1 -16 0 -6 C1 -16 10 -22 22 -14 C40 -2 34 24 0 52 Z"
+          fill="url(#corazon)" stroke="#ffb3b6" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M-20 -6 C-27 0 -26 10 -21 16" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
